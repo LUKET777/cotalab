@@ -33,7 +33,7 @@ A boleta mexe com ações/ativos; quem mexe com cotas é a aplicação e o resga
 - A aplicação e o resgate usam a cota do próprio dia.
 
 ## Caso de teste (E1)
-Fundo fictício com 1.000 ALFA3, 500 BETA4, 40 GAMA e R$ 10.000 de caixa. A Ana começa com 100.000 cotas a R$ 1,00. No Dia 3, o Diego aplica R$ 21.000. Planilha: `docs/planilha-dominio.xlsx`.
+Fundo fictício com 1.000 ALFA3, 500 BETA4, 40 GAMA e R$ 10.000 de caixa. A Ana começa com 100.000 cotas a R$ 1,00. No Dia 3, o Diego aplica R$ 21.000. Planilha: `docs/planilha-dominio-v4.xlsx`.
 
 | Dia | PL (R$) | Nº de cotas | Cota (R$) |
 |---|---|---|---|

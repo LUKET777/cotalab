@@ -1,1 +1,2 @@
 # Cotalab
+CotaLab é o mini backoffice de um fundo de investimentos fictício, criado como projeto de portfólio para praticar desenvolvimento full stack e a administração de fundos (cotas, PL, aplicações e resgates). Este repositório reúne a documentação do projeto; o código fica em dois repositórios: cotalab-api (back-end) e cotalab-web (front-end).

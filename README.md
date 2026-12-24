@@ -55,4 +55,4 @@ _A preencher com as suas palavras, depois de seguir o [guia de estudo](docs/guia
 
 ## Como foi construído
 
-Comecei escrevendo o back-end task a task, com o Claude como mentor (PP-7 a PP-19). Da PP-20 em diante, o código foi gerado com o Claude e revisado por mim.
+Comecei escrevendo o back-end task a task, com o Claude como mentor (PP-7 a PP-19). Da PP-20 em diante, o código foi gerado com o Claude.

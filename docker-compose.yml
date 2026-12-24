@@ -1,0 +1,39 @@
+# Sobe banco, API e front. Espera as pastas cotalab-api e cotalab-web ao lado desta.
+services:
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: cota
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina no .env}
+      POSTGRES_DB: cota
+    volumes:
+      - dados:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "cota"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: ../cotalab-api
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_USER: cota
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: cota
+      JWT_SEGREDO: ${JWT_SEGREDO:?defina no .env}
+      DEMO_SENHA: ${DEMO_SENHA:-demo-cotalab-123}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      CORS_ORIGENS: http://localhost:5173
+    ports: ["8000:8000"]
+    command: sh -c "alembic upgrade head && python -m app.seed && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build: ../cotalab-web
+    ports: ["5173:80"]
+    depends_on: [api]
+
+volumes:
+  dados:
